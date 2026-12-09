@@ -134,33 +134,6 @@ npm run preview
 
 ---
 
-## 🐳 Docker Deployment
-
-Solo Flow includes an ultra-lightweight, multi-stage **Docker** setup served via high-performance **Nginx Alpine** (with Gzip, security headers, and PWA caching).
-
-### Option A: Using Docker Compose (Recommended)
-```bash
-# Build and start container in detached mode
-docker compose up -d --build
-```
-Open **[http://localhost:8080](http://localhost:8080)** in your browser.
-
-To stop the container:
-```bash
-docker compose down
-```
-
-### Option B: Standalone Docker CLI
-```bash
-# 1. Build the production image
-docker build -t soloflow:latest .
-
-# 2. Run container mapped to port 8080
-docker run -d -p 8080:80 --name soloflow-app soloflow:latest
-```
-
----
-
 ## 📂 Project Architecture
 
 ```
@@ -185,10 +158,6 @@ SoloFlow/
 │   ├── App.jsx            # Core state management & speech orchestration
 │   ├── index.css          # Tailwind CSS v4 setup & static typography
 │   └── main.jsx           # React root mounting
-├── Dockerfile             # Multi-stage production build (Node 22 + Nginx)
-├── docker-compose.yml     # Container orchestration (Port 8080:80)
-├── nginx.conf             # Production Nginx SPA & PWA configuration
-├── .dockerignore          # Build context optimization
 ├── index.html             # HTML5 entry with PWA & Open Graph meta tags
 ├── vite.config.js         # Vite configuration with React & Tailwind plugins
 └── package.json           # Dependencies and build scripts
