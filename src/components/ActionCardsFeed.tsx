@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   Calendar,
   Clock,
@@ -11,6 +11,16 @@ import {
   FileText,
   Plus,
 } from 'lucide-react';
+import type { ActionCard, NoteCard } from '../types';
+
+interface ActionCardsFeedProps {
+  items: ActionCard[];
+  onToggleTodo: (cardId: string, actionId: string) => void;
+  onDeleteItem: (id: string) => void;
+  onPlayItemAudio: (item: ActionCard) => void;
+  activePlayingId: string | null;
+  onStartRecording: () => void;
+}
 
 export default function ActionCardsFeed({
   items,
@@ -19,10 +29,10 @@ export default function ActionCardsFeed({
   onPlayItemAudio,
   activePlayingId,
   onStartRecording,
-}) {
-  const [copiedId, setCopiedId] = useState(null);
+}: ActionCardsFeedProps) {
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const handleCopyNote = (item) => {
+  const handleCopyNote = (item: NoteCard) => {
     const textToCopy = `${item.title}\n\n${item.summary ? item.summary.map((s) => `• ${s}`).join('\n') : ''}\n\nAction Items:\n${item.actionItems ? item.actionItems.map((a) => `[${a.done ? 'x' : ' '}] ${a.text}`).join('\n') : ''}`;
     navigator.clipboard.writeText(textToCopy);
     setCopiedId(item.id);
@@ -98,7 +108,11 @@ export default function ActionCardsFeed({
                           : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
                       }`}
                     >
-                      {isPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />}
+                      {isPlaying ? (
+                        <Pause className="w-3.5 h-3.5 fill-current" />
+                      ) : (
+                        <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />
+                      )}
                     </button>
                     <button
                       onClick={() => onDeleteItem(item.id)}
@@ -113,7 +127,9 @@ export default function ActionCardsFeed({
                 {/* Attendees */}
                 {item.attendees && item.attendees.length > 0 && (
                   <div className="mt-3.5 text-xs text-slate-600 flex items-center gap-1.5 flex-wrap">
-                    <span className="font-semibold text-slate-400 text-[11px] uppercase tracking-wider font-display">With:</span>
+                    <span className="font-semibold text-slate-400 text-[11px] uppercase tracking-wider font-display">
+                      With:
+                    </span>
                     {item.attendees.map((att, idx) => (
                       <span
                         key={idx}
@@ -152,7 +168,9 @@ export default function ActionCardsFeed({
                     <h3 className="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug group-hover:text-purple-950 transition-colors">
                       {item.title}
                     </h3>
-                    <span className="text-[11px] text-slate-400 font-medium">{item.timestamp || 'Executive note'}</span>
+                    <span className="text-[11px] text-slate-400 font-medium">
+                      {item.timestamp || 'Executive note'}
+                    </span>
                   </div>
                 </div>
 
@@ -166,7 +184,11 @@ export default function ActionCardsFeed({
                         : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                   >
-                    {isPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />}
+                    {isPlaying ? (
+                      <Pause className="w-3.5 h-3.5 fill-current" />
+                    ) : (
+                      <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />
+                    )}
                   </button>
                   <button
                     onClick={() => handleCopyNote(item)}
@@ -193,7 +215,10 @@ export default function ActionCardsFeed({
               {item.summary && item.summary.length > 0 && (
                 <ul className="mt-3.5 space-y-1.5 pl-1">
                   {item.summary.map((point, idx) => (
-                    <li key={idx} className="text-xs sm:text-[13px] text-slate-700 flex items-start gap-2.5 leading-relaxed">
+                    <li
+                      key={idx}
+                      className="text-xs sm:text-[13px] text-slate-700 flex items-start gap-2.5 leading-relaxed"
+                    >
                       <span className="w-1.5 h-1.5 rounded-full bg-purple-500 mt-2 flex-shrink-0" />
                       <span>{point}</span>
                     </li>
@@ -215,7 +240,11 @@ export default function ActionCardsFeed({
                         onChange={() => onToggleTodo(item.id, action.id)}
                         className="rounded-md border-slate-300 text-slate-950 focus:ring-0 cursor-pointer accent-slate-950 w-4 h-4"
                       />
-                      <span className={`transition-colors ${action.done ? 'line-through text-slate-400' : 'group-hover/todo:text-slate-950'}`}>
+                      <span
+                        className={`transition-colors ${
+                          action.done ? 'line-through text-slate-400' : 'group-hover/todo:text-slate-950'
+                        }`}
+                      >
                         {action.text}
                       </span>
                     </label>

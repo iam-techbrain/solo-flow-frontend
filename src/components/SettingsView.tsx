@@ -1,11 +1,16 @@
-import React from 'react';
-import { ArrowLeft, Globe, Mic, Trash2, ShieldCheck, Sparkles, Smartphone, Check } from 'lucide-react';
+import { ArrowLeft, Globe, Mic, Trash2, ShieldCheck, Check } from 'lucide-react';
+
+interface SettingsViewProps {
+  onBack: () => void;
+  onClearNotes: () => void;
+  notesCount?: number;
+}
 
 export default function SettingsView({
   onBack,
   onClearNotes,
   notesCount = 0,
-}) {
+}: SettingsViewProps) {
   return (
     <div className="space-y-4 pb-28">
       {/* Top Header */}
@@ -24,7 +29,7 @@ export default function SettingsView({
 
       <div className="rounded-3xl bg-white border border-zinc-200/80 p-5 shadow-xs space-y-5">
         <div>
-          <h2 className="text-sm font-bold text-zinc-900">Audio & Voice Engine</h2>
+          <h2 className="text-sm font-bold text-zinc-900">Audio &amp; Voice Engine</h2>
           <p className="text-xs text-zinc-600 mt-0.5">Configure your speech dictation preferences</p>
         </div>
 
@@ -35,7 +40,7 @@ export default function SettingsView({
               <Globe className="w-4 h-4 text-zinc-600" />
               <div>
                 <div className="font-semibold text-zinc-900">Voice Recognition Language</div>
-                <div className="text-[11px] text-zinc-600">Detects English & Hindi naturally</div>
+                <div className="text-[11px] text-zinc-600">Detects English &amp; Hindi naturally</div>
               </div>
             </div>
             <span className="px-2.5 py-1 rounded-lg bg-white border border-zinc-200 font-semibold text-zinc-900 shadow-xs">

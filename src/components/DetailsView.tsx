@@ -1,27 +1,37 @@
-import React, { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   ShieldCheck,
   Smartphone,
   Zap,
   Calendar,
-  CheckCircle2,
   Volume2,
   ArrowRight,
   Sparkles,
-  Lock,
   ListTodo,
   Radio,
   Play,
   Pause,
   Sliders,
   Check,
-  ChevronRight,
 } from 'lucide-react';
 
-export default function DetailsView({ onGoToHome }) {
+interface DetailsViewProps {
+  onGoToHome: () => void;
+}
+
+interface SuperpowerItem {
+  icon: ReactNode;
+  badge: string;
+  title: string;
+  tagline?: string;
+  desc: string;
+  accent: string;
+  dot: string;
+}
+
+export default function DetailsView({ onGoToHome }: DetailsViewProps) {
   const [privacyToggled, setPrivacyToggled] = useState(true);
   const [isPlayingDemo, setIsPlayingDemo] = useState(false);
-  const [activeTab, setActiveTab] = useState('features'); // 'features' | 'interactive'
 
   const handlePlayVoiceDemo = () => {
     if ('speechSynthesis' in window) {
@@ -31,7 +41,8 @@ export default function DetailsView({ onGoToHome }) {
         return;
       }
       window.speechSynthesis.cancel();
-      const text = "Good day, Executive. Solo Flow has captured your 45-minute roadmap sync. Three key action items have been generated and synced with your Google Calendar.";
+      const text =
+        'Good day, Executive. Solo Flow has captured your 45-minute roadmap sync. Three key action items have been generated and synced with your Google Calendar.';
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.rate = 1.05;
       utterance.onstart = () => setIsPlayingDemo(true);
@@ -41,56 +52,56 @@ export default function DetailsView({ onGoToHome }) {
     }
   };
 
-  const superpowers = [
+  const superpowers: SuperpowerItem[] = [
     {
       icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />,
-      badge: "Zero Surveillance",
-      title: "100% User-Controlled Privacy",
-      tagline: "Safe for confidential boardroom talks",
-      desc: "Unlike always-on AI pendants that record continuously, Solo Flow only captures audio when you tap Start. Zero background spying, zero leaks.",
-      accent: "border-emerald-200/80 bg-emerald-50/50 text-emerald-800",
-      dot: "bg-emerald-500",
+      badge: 'Zero Surveillance',
+      title: '100% User-Controlled Privacy',
+      tagline: 'Safe for confidential boardroom talks',
+      desc: 'Unlike always-on AI pendants that record continuously, Solo Flow only captures audio when you tap Start. Zero background spying, zero leaks.',
+      accent: 'border-emerald-200/80 bg-emerald-50/50 text-emerald-800',
+      dot: 'bg-emerald-500',
     },
     {
       icon: <Smartphone className="w-5 h-5 text-slate-900" />,
-      badge: "In Your Pocket",
-      title: "Zero Hardware To Wear",
-      tagline: "Runs right on your existing smartphone",
-      desc: "Save ₹15,000+ on smart lockets or pendants. Solo Flow is a Progressive Web App that works instantly with zero app-store downloads.",
-      accent: "border-slate-200/80 bg-slate-50/80 text-slate-900",
-      dot: "bg-slate-900",
+      badge: 'In Your Pocket',
+      title: 'Zero Hardware To Wear',
+      tagline: 'Runs right on your existing smartphone',
+      desc: 'Save ₹15,000+ on smart lockets or pendants. Solo Flow is a Progressive Web App that works instantly with zero app-store downloads.',
+      accent: 'border-slate-200/80 bg-slate-50/80 text-slate-900',
+      dot: 'bg-slate-900',
     },
     {
       icon: <Radio className="w-5 h-5 text-rose-500" />,
-      badge: "Zero-Bot Capture",
-      title: "In-Person & Online Meetings",
-      desc: "Put your phone on the meeting table or next to laptop speakers. Seamlessly captures spoken agreements without any annoying virtual bot joining.",
-      accent: "border-rose-200/80 bg-rose-50/50 text-rose-800",
-      dot: "bg-rose-500",
+      badge: 'Zero-Bot Capture',
+      title: 'In-Person & Online Meetings',
+      desc: 'Put your phone on the meeting table or next to laptop speakers. Seamlessly captures spoken agreements without any annoying virtual bot joining.',
+      accent: 'border-rose-200/80 bg-rose-50/50 text-rose-800',
+      dot: 'bg-rose-500',
     },
     {
       icon: <Zap className="w-5 h-5 text-indigo-600" />,
-      badge: "Instant Synthesis",
-      title: "Autonomous Executive Briefs",
-      desc: "Tap Stop and watch hours of conversation condense into clean bullet points, key decisions, and strategic highlights within seconds.",
-      accent: "border-indigo-200/80 bg-indigo-50/50 text-indigo-800",
-      dot: "bg-indigo-500",
+      badge: 'Instant Synthesis',
+      title: 'Autonomous Executive Briefs',
+      desc: 'Tap Stop and watch hours of conversation condense into clean bullet points, key decisions, and strategic highlights within seconds.',
+      accent: 'border-indigo-200/80 bg-indigo-50/50 text-indigo-800',
+      dot: 'bg-indigo-500',
     },
     {
       icon: <ListTodo className="w-5 h-5 text-purple-600" />,
-      badge: "Auto Commitments",
-      title: "Interactive Action Checklists",
-      desc: "Automatically extracts who promised what, formatting tasks into satisfying tap-to-complete checkboxes so nothing gets missed.",
-      accent: "border-purple-200/80 bg-purple-50/50 text-purple-800",
-      dot: "bg-purple-500",
+      badge: 'Auto Commitments',
+      title: 'Interactive Action Checklists',
+      desc: 'Automatically extracts who promised what, formatting tasks into satisfying tap-to-complete checkboxes so nothing gets missed.',
+      accent: 'border-purple-200/80 bg-purple-50/50 text-purple-800',
+      dot: 'bg-purple-500',
     },
     {
       icon: <Calendar className="w-5 h-5 text-blue-600" />,
-      badge: "Google Calendar",
-      title: "Automated Calendar Sync",
+      badge: 'Google Calendar',
+      title: 'Automated Calendar Sync',
       desc: "Mention any date or deadline ('Let's review this Friday at 3 PM') and Solo Flow formats the calendar event ready for Google Calendar sync.",
-      accent: "border-blue-200/80 bg-blue-50/50 text-blue-800",
-      dot: "bg-blue-500",
+      accent: 'border-blue-200/80 bg-blue-50/50 text-blue-800',
+      dot: 'bg-blue-500',
     },
   ];
 
@@ -99,7 +110,7 @@ export default function DetailsView({ onGoToHome }) {
       {/* Hero Welcome Banner */}
       <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-slate-950 via-zinc-900 to-slate-950 text-white p-7 shadow-xl shadow-slate-950/10 border border-white/10">
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-gradient-to-bl from-indigo-500/20 to-purple-500/10 blur-3xl pointer-events-none" />
-        
+
         <div className="relative z-10 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-indigo-300 text-xs font-semibold backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5 text-cyan-300 animate-pulse" />
@@ -140,7 +151,7 @@ export default function DetailsView({ onGoToHome }) {
               <h3 className="text-sm font-display font-bold text-slate-900">
                 Interactive System Demo
               </h3>
-              <p className="text-xs text-slate-500">Experience Solo Flow's core intelligence</p>
+              <p className="text-xs text-slate-500">Experience Solo Flow&apos;s core intelligence</p>
             </div>
           </div>
           <span className="px-2.5 py-1 rounded-full bg-indigo-50 text-[10px] font-bold text-indigo-700 uppercase tracking-wide font-display">
@@ -157,8 +168,8 @@ export default function DetailsView({ onGoToHome }) {
             </span>
             <p className="text-[11px] text-slate-600">
               {privacyToggled
-                ? "Active: Microphone triggers ONLY when you press Start."
-                : "Simulation: Passive recording disabled."}
+                ? 'Active: Microphone triggers ONLY when you press Start.'
+                : 'Simulation: Passive recording disabled.'}
             </p>
           </div>
 
@@ -166,12 +177,12 @@ export default function DetailsView({ onGoToHome }) {
             onClick={() => setPrivacyToggled(!privacyToggled)}
             className={`px-3 py-1.5 rounded-full text-xs font-display font-bold transition-all shadow-xs flex items-center gap-1.5 ${
               privacyToggled
-                ? "bg-emerald-600 text-white"
-                : "bg-slate-200 text-slate-700"
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-200 text-slate-700'
             }`}
           >
             <Check className="w-3.5 h-3.5" />
-            <span>{privacyToggled ? "Protected" : "Toggle"}</span>
+            <span>{privacyToggled ? 'Protected' : 'Toggle'}</span>
           </button>
         </div>
 
@@ -191,8 +202,8 @@ export default function DetailsView({ onGoToHome }) {
             onClick={handlePlayVoiceDemo}
             className={`px-3.5 py-1.5 rounded-full text-xs font-display font-bold transition-all shadow-xs flex items-center gap-1.5 ${
               isPlayingDemo
-                ? "bg-purple-600 text-white animate-pulse"
-                : "bg-slate-900 hover:bg-slate-800 text-white"
+                ? 'bg-purple-600 text-white animate-pulse'
+                : 'bg-slate-900 hover:bg-slate-800 text-white'
             }`}
           >
             {isPlayingDemo ? (

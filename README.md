@@ -146,20 +146,27 @@ SoloFlow/
 │   └── sw.js              # PWA Service Worker (Cache v2)
 ├── src/
 │   ├── components/
-│   │   ├── ActionCardsFeed.jsx      # Meeting cards & structured notes feed
-│   │   ├── BottomThumbDock.jsx      # Mobile 4-tab frosted glass dock
-│   │   ├── DesktopLeftSidebar.jsx   # Desktop command center widgets & metrics
-│   │   ├── DetailsView.jsx          # Second Brain architecture & live demo
-│   │   ├── InstallModal.jsx         # iOS Safari / Android PWA install guide
-│   │   ├── LiveVoiceZone.jsx        # Centerpiece voice capsule & equalizer
-│   │   ├── SettingsView.jsx         # Audio preferences & data management
-│   │   ├── SoloFlowLogo.jsx         # Official brand signature emblem
-│   │   └── TopBar.jsx               # Header with status & view mode toggles
-│   ├── App.jsx            # Core state management & speech orchestration
-│   ├── index.css          # Tailwind CSS v4 setup & static typography
-│   └── main.jsx           # React root mounting
+│   │   ├── ui/                      # shadcn/ui components
+│   │   ├── ActionCardsFeed.tsx      # Meeting cards & structured notes feed
+│   │   ├── BottomThumbDock.tsx      # Mobile 4-tab frosted glass dock
+│   │   ├── DesktopLeftSidebar.tsx   # Desktop command center widgets & metrics
+│   │   ├── DetailsView.tsx          # Second Brain architecture & live demo
+│   │   ├── InstallModal.tsx         # iOS Safari / Android PWA install guide
+│   │   ├── LiveVoiceZone.tsx        # Centerpiece voice capsule & equalizer
+│   │   ├── SettingsView.tsx         # Audio preferences & data management
+│   │   ├── SoloFlowLogo.tsx         # Official brand signature emblem
+│   │   └── TopBar.tsx               # Header with status & view mode toggles
+│   ├── lib/
+│   │   └── utils.ts                 # shadcn/ui className merge helper
+│   ├── App.tsx            # Core state management & speech orchestration
+│   ├── types.ts           # Shared TypeScript interfaces & Web Speech types
+│   ├── index.css          # Tailwind CSS v4 + shadcn/ui theme variables
+│   └── main.tsx           # React root mounting
+├── components.json        # shadcn/ui configuration
 ├── index.html             # HTML5 entry with PWA & Open Graph meta tags
-├── vite.config.js         # Vite configuration with React & Tailwind plugins
+├── LICENSE                # MIT License
+├── tsconfig.json          # TypeScript project references & path aliases
+├── vite.config.ts         # Vite configuration with React & Tailwind plugins
 └── package.json           # Dependencies and build scripts
 ```
 

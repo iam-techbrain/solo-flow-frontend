@@ -1,12 +1,18 @@
-import React from 'react';
-import { X, Globe, Mic, Trash2, ShieldCheck, Moon, Sun, Info } from 'lucide-react';
+import { X, Globe, Mic, Trash2, ShieldCheck } from 'lucide-react';
+
+interface SettingsModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onClearNotes: () => void;
+  notesCount?: number;
+}
 
 export default function SettingsModal({
   isOpen,
   onClose,
   onClearNotes,
   notesCount = 0,
-}) {
+}: SettingsModalProps) {
   if (!isOpen) return null;
 
   return (
@@ -16,7 +22,7 @@ export default function SettingsModal({
         <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
           <div>
             <h3 className="text-base font-bold text-zinc-900">Settings</h3>
-            <p className="text-xs text-zinc-600">Preferences & Audio Engine</p>
+            <p className="text-xs text-zinc-600">Preferences &amp; Audio Engine</p>
           </div>
           <button
             onClick={onClose}

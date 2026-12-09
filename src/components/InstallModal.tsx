@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   X,
   Share,
@@ -8,8 +8,18 @@ import {
   Monitor,
   Download,
   Check,
-  Sparkles,
 } from 'lucide-react';
+import type { BeforeInstallPromptEvent } from '../types';
+
+type Platform = 'windows' | 'ios' | 'android' | 'other';
+
+interface InstallModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  deferredPrompt: BeforeInstallPromptEvent | null;
+  onNativeInstall: () => void;
+  isInstalled: boolean;
+}
 
 export default function InstallModal({
   isOpen,
@@ -17,8 +27,8 @@ export default function InstallModal({
   deferredPrompt,
   onNativeInstall,
   isInstalled,
-}) {
-  const [platform, setPlatform] = useState('windows'); // 'windows' | 'ios' | 'android' | 'other'
+}: InstallModalProps) {
+  const [platform, setPlatform] = useState<Platform>('windows');
 
   useEffect(() => {
     const ua = navigator.userAgent || '';
@@ -61,10 +71,10 @@ export default function InstallModal({
             </h3>
             <p className="text-xs text-slate-500 font-medium">
               {isInstalled
-                ? "Installed on this device"
+                ? 'Installed on this device'
                 : platform === 'windows'
-                ? "Run as native Windows App"
-                : "Add to Phone Home Screen"}
+                ? 'Run as native Windows App'
+                : 'Add to Phone Home Screen'}
             </p>
           </div>
         </div>
@@ -116,7 +126,7 @@ export default function InstallModal({
                   <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-900 flex items-center justify-center font-bold text-[10px]">
                     2
                   </span>
-                  <span>Tap <strong>"Add to Home Screen"</strong></span>
+                  <span>Tap <strong>&quot;Add to Home Screen&quot;</strong></span>
                   <PlusSquare className="w-4 h-4 text-purple-600 ml-auto" />
                 </div>
                 <div className="flex items-center gap-2.5 text-xs text-slate-800">
@@ -131,7 +141,7 @@ export default function InstallModal({
               /* Windows & Android Guide */
               <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-2.5 text-xs text-slate-700">
                 <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider font-display">
-                  {platform === 'windows' ? "Windows Chrome / Edge:" : "Android Chrome:"}
+                  {platform === 'windows' ? 'Windows Chrome / Edge:' : 'Android Chrome:'}
                 </div>
                 <p className="leading-relaxed">
                   {platform === 'windows'

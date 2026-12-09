@@ -1,16 +1,24 @@
-import React from 'react';
 import LiveVoiceZone from './LiveVoiceZone';
 import {
   Calendar,
-  Clock,
   CheckCircle2,
   ListTodo,
   TrendingUp,
   ShieldCheck,
-  Zap,
   Activity,
-  Sparkles,
 } from 'lucide-react';
+import type { ActionCard, NoteCard } from '../types';
+
+interface DesktopLeftSidebarProps {
+  isListening: boolean;
+  onToggleListening: () => void;
+  transcript: string;
+  interimTranscript: string;
+  isPlayingAudio: boolean;
+  onToggleAudio: () => void;
+  actionCards: ActionCard[];
+  onToggleTodo: (cardId: string, actionId: string) => void;
+}
 
 export default function DesktopLeftSidebar({
   isListening,
@@ -21,15 +29,14 @@ export default function DesktopLeftSidebar({
   onToggleAudio,
   actionCards,
   onToggleTodo,
-}) {
+}: DesktopLeftSidebarProps) {
   // Collect all action items across notes for quick sidebar checklist
   const allActionItems = actionCards
-    .filter((c) => c.actionItems && c.actionItems.length > 0)
+    .filter((c): c is NoteCard => c.type === 'note' && c.actionItems.length > 0)
     .flatMap((c) => c.actionItems.map((a) => ({ ...a, cardId: c.id })))
     .slice(0, 4);
 
   const pendingCount = allActionItems.filter((a) => !a.done).length;
-  const completedCount = allActionItems.filter((a) => a.done).length;
 
   return (
     <div className="space-y-6">

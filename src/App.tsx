@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import TopBar from './components/TopBar';
 import LiveVoiceZone from './components/LiveVoiceZone';
 import ActionCardsFeed from './components/ActionCardsFeed';
@@ -8,23 +8,34 @@ import DetailsView from './components/DetailsView';
 import DesktopLeftSidebar from './components/DesktopLeftSidebar';
 import InstallModal from './components/InstallModal';
 import { FileText, Sparkles, Settings } from 'lucide-react';
+import type {
+  ActionCard,
+  ActiveView,
+  BeforeInstallPromptEvent,
+  DesktopRightTab,
+  SpeechRecognitionEventLike,
+  SpeechRecognitionInstance,
+  VoiceStatus,
+} from './types';
 
 export default function App() {
-  const [status, setStatus] = useState('ready'); // 'ready' | 'listening' | 'organizing'
+  const [status, setStatus] = useState<VoiceStatus>('ready');
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [interimTranscript, setInterimTranscript] = useState('');
-  const [activeView, setActiveView] = useState('home'); // 'home' | 'notes' | 'details' | 'settings'
-  const [desktopRightTab, setDesktopRightTab] = useState('notes'); // 'notes' | 'details' | 'settings'
+  const [activeView, setActiveView] = useState<ActiveView>('home');
+  const [desktopRightTab, setDesktopRightTab] = useState<DesktopRightTab>('notes');
   const [isDesktopExpanded, setIsDesktopExpanded] = useState(false);
   const [isInstallOpen, setIsInstallOpen] = useState(false);
-  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [activePlayingId, setActivePlayingId] = useState(null);
+  const [activePlayingId, setActivePlayingId] = useState<string | null>(null);
 
-  const recognitionRef = useRef(null);
-  const speechSynthRef = useRef(window.speechSynthesis || null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const speechSynthRef = useRef<SpeechSynthesis | null>(
+    typeof window !== 'undefined' ? window.speechSynthesis || null : null
+  );
 
   // Detect standalone display mode and capture PWA beforeinstallprompt
   useEffect(() => {
@@ -35,9 +46,9 @@ export default function App() {
       setIsInstalled(true);
     }
 
-    const handleBeforeInstall = (e) => {
+    const handleBeforeInstall = (e: Event) => {
       e.preventDefault();
-      setDeferredPrompt(e);
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
     };
 
     const handleAppInstalled = () => {
@@ -60,7 +71,7 @@ export default function App() {
       return;
     }
     try {
-      deferredPrompt.prompt();
+      await deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
       if (choice && choice.outcome === 'accepted') {
         setIsInstalled(true);
@@ -73,7 +84,7 @@ export default function App() {
   };
 
   // Saved Action Cards / Notes
-  const [actionCards, setActionCards] = useState([
+  const [actionCards, setActionCards] = useState<ActionCard[]>([
     {
       id: 'card-1',
       type: 'meeting',
@@ -115,7 +126,7 @@ export default function App() {
         setStatus('listening');
       };
 
-      recognition.onresult = (event) => {
+      recognition.onresult = (event: SpeechRecognitionEventLike) => {
         let interim = '';
         let final = '';
 
@@ -156,7 +167,7 @@ export default function App() {
     setActivePlayingId(null);
   };
 
-  const speakText = (text, id = 'global') => {
+  const speakText = (text: string, id = 'global') => {
     if (!speechSynthRef.current) return;
 
     if (isPlayingAudio && activePlayingId === id) {
@@ -196,9 +207,12 @@ export default function App() {
     }
   };
 
-  const handlePlayItemAudio = (item) => {
+  const handlePlayItemAudio = (item: ActionCard) => {
     if (item.type === 'meeting') {
-      speakText(`Meeting: ${item.title}. At ${item.dateTime}. Attendees: ${item.attendees.join(', ')}.`, item.id);
+      speakText(
+        `Meeting: ${item.title}. At ${item.dateTime}. Attendees: ${item.attendees.join(', ')}.`,
+        item.id
+      );
     } else {
       speakText(`Note: ${item.title}. Summary: ${item.summary.join('. ')}.`, item.id);
     }
@@ -213,7 +227,9 @@ export default function App() {
       if (recognitionRef.current) {
         try {
           recognitionRef.current.stop();
-        } catch (e) {}
+        } catch {
+          // ignore stop error
+        }
       }
       setIsListening(false);
       processVoiceInput(transcript || interimTranscript);
@@ -249,7 +265,7 @@ export default function App() {
   };
 
   // Process Voice -> Add to Notes
-  const processVoiceInput = (rawText) => {
+  const processVoiceInput = (rawText: string) => {
     const text = rawText.trim();
     if (!text) {
       setStatus('ready');
@@ -266,7 +282,7 @@ export default function App() {
         lower.includes('call') ||
         lower.includes('sync');
 
-      let newCard;
+      let newCard: ActionCard;
 
       if (isMeeting) {
         newCard = {
@@ -301,10 +317,10 @@ export default function App() {
     }, 700);
   };
 
-  const handleToggleTodo = (cardId, actionId) => {
+  const handleToggleTodo = (cardId: string, actionId: string) => {
     setActionCards((prev) =>
       prev.map((card) => {
-        if (card.id !== cardId) return card;
+        if (card.id !== cardId || card.type !== 'note') return card;
         return {
           ...card,
           actionItems: card.actionItems.map((item) =>
@@ -315,7 +331,7 @@ export default function App() {
     );
   };
 
-  const handleDeleteItem = (id) => {
+  const handleDeleteItem = (id: string) => {
     setActionCards((prev) => prev.filter((card) => card.id !== id));
     if (activePlayingId === id) stopAudio();
   };

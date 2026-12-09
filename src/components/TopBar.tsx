@@ -1,6 +1,16 @@
-import React from 'react';
 import SoloFlowLogo from './SoloFlowLogo';
 import { Download, Smartphone, Maximize2, CheckCircle2 } from 'lucide-react';
+import type { BeforeInstallPromptEvent, VoiceStatus } from '../types';
+
+interface TopBarProps {
+  status: VoiceStatus;
+  onOpenInstall: () => void;
+  onNativeInstall: () => void;
+  isDesktopExpanded: boolean;
+  onToggleDesktopExpanded: () => void;
+  isInstalled: boolean;
+  deferredPrompt: BeforeInstallPromptEvent | null;
+}
 
 export default function TopBar({
   status,
@@ -10,7 +20,7 @@ export default function TopBar({
   onToggleDesktopExpanded,
   isInstalled,
   deferredPrompt,
-}) {
+}: TopBarProps) {
   const isActive = status === 'listening' || status === 'organizing';
 
   const handleInstallAction = () => {

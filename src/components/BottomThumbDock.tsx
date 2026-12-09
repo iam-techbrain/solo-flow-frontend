@@ -1,11 +1,17 @@
-import React from 'react';
 import { Home, FileText, Sparkles, Settings } from 'lucide-react';
+import type { ActiveView } from '../types';
+
+interface BottomThumbDockProps {
+  activeView: ActiveView;
+  onSelectView: (view: ActiveView) => void;
+  notesCount?: number;
+}
 
 export default function BottomThumbDock({
   activeView,
   onSelectView,
   notesCount = 0,
-}) {
+}: BottomThumbDockProps) {
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 pb-6 pt-3 px-4 pointer-events-none">
       <div className="max-w-md mx-auto flex items-center justify-between p-1.5 rounded-[26px] glass-dock pointer-events-auto">
@@ -22,9 +28,11 @@ export default function BottomThumbDock({
           <div className="relative">
             <FileText className="w-4 h-4" />
             {notesCount > 0 && (
-              <span className={`absolute -top-1 -right-2 px-1 min-w-[13px] h-[13px] rounded-full text-[8px] font-bold flex items-center justify-center ${
-                activeView === 'notes' ? 'bg-white text-slate-900' : 'bg-slate-900 text-white'
-              }`}>
+              <span
+                className={`absolute -top-1 -right-2 px-1 min-w-[13px] h-[13px] rounded-full text-[8px] font-bold flex items-center justify-center ${
+                  activeView === 'notes' ? 'bg-white text-slate-900' : 'bg-slate-900 text-white'
+                }`}
+              >
                 {notesCount}
               </span>
             )}

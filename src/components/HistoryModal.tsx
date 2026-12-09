@@ -1,5 +1,14 @@
-import React from 'react';
 import { X, Play, Pause, Trash2, Calendar, FileText } from 'lucide-react';
+import type { HistoryLog } from '../types';
+
+interface HistoryModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  historyLogs: HistoryLog[];
+  onPlayHistoryItem: (log: HistoryLog) => void;
+  onClearHistory: () => void;
+  playingAudioId: string | null;
+}
 
 export default function HistoryModal({
   isOpen,
@@ -8,7 +17,7 @@ export default function HistoryModal({
   onPlayHistoryItem,
   onClearHistory,
   playingAudioId,
-}) {
+}: HistoryModalProps) {
   if (!isOpen) return null;
 
   return (
@@ -18,7 +27,7 @@ export default function HistoryModal({
         <div className="flex items-center justify-between pb-2 border-b border-white/5">
           <div>
             <h3 className="text-sm font-semibold text-white">Voice History</h3>
-            <p className="text-[11px] text-zinc-400">Past transcripts & commands</p>
+            <p className="text-[11px] text-zinc-400">Past transcripts &amp; commands</p>
           </div>
           <button
             onClick={onClose}
@@ -51,7 +60,7 @@ export default function HistoryModal({
                       <span>•</span>
                       <span>{log.timestamp}</span>
                     </div>
-                    <p className="text-xs text-zinc-200 line-clamp-2">"{log.text}"</p>
+                    <p className="text-xs text-zinc-200 line-clamp-2">&quot;{log.text}&quot;</p>
                   </div>
 
                   <button
@@ -62,7 +71,11 @@ export default function HistoryModal({
                         : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
-                    {isPlaying ? <Pause className="w-3 h-3 fill-current" /> : <Play className="w-3 h-3 ml-0.5 fill-current" />}
+                    {isPlaying ? (
+                      <Pause className="w-3 h-3 fill-current" />
+                    ) : (
+                      <Play className="w-3 h-3 ml-0.5 fill-current" />
+                    )}
                   </button>
                 </div>
               );

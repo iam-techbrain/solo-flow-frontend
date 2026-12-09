@@ -1,5 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { Mic, Square, Play, Pause, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Mic, Square, Play, Pause } from 'lucide-react';
+
+interface LiveVoiceZoneProps {
+  isListening: boolean;
+  onToggleListening: () => void;
+  transcript: string;
+  interimTranscript: string;
+  isPlayingAudio: boolean;
+  onToggleAudio: () => void;
+}
 
 export default function LiveVoiceZone({
   isListening,
@@ -8,7 +17,7 @@ export default function LiveVoiceZone({
   interimTranscript,
   isPlayingAudio,
   onToggleAudio,
-}) {
+}: LiveVoiceZoneProps) {
   const bars = [16, 32, 54, 76, 44, 66, 36, 82, 58, 42, 70, 28];
   const [greeting, setGreeting] = useState('Voice Engine Primed');
 
@@ -20,7 +29,7 @@ export default function LiveVoiceZone({
   }, []);
 
   // Play subtle executive chime using Web Audio API
-  const playHapticTone = (type) => {
+  const playHapticTone = (type: 'start' | 'stop') => {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
@@ -44,7 +53,7 @@ export default function LiveVoiceZone({
       gain.connect(ctx.destination);
       osc.start();
       osc.stop(ctx.currentTime + 0.15);
-    } catch (e) {
+    } catch {
       // AudioContext fallback
     }
   };
@@ -58,22 +67,27 @@ export default function LiveVoiceZone({
     <div className="w-full flex flex-col items-center justify-center my-auto relative">
       {/* Dynamic System Status Beacon */}
       <div className="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/80 shadow-xs backdrop-blur-md transition-all">
-        <span className={`w-2 h-2 rounded-full ${isListening ? 'bg-rose-500 animate-ping' : 'bg-emerald-500 shadow-[0_0_8px_#10b981]'}`} />
+        <span
+          className={`w-2 h-2 rounded-full ${
+            isListening ? 'bg-rose-500 animate-ping' : 'bg-emerald-500 shadow-[0_0_8px_#10b981]'
+          }`}
+        />
         <span className="text-[11px] font-display font-bold text-slate-700 tracking-tight">
           {isListening ? 'Live Recording Active' : greeting}
         </span>
       </div>
 
       {/* Atmospheric Ambient Glow behind the Voice Hub */}
-      <div className={`absolute -inset-6 rounded-[44px] transition-all duration-700 pointer-events-none filter blur-2xl opacity-60 ${
-        isListening
-          ? 'bg-gradient-to-tr from-rose-500/25 via-purple-500/20 to-indigo-500/25 scale-105'
-          : 'bg-gradient-to-tr from-indigo-500/10 via-purple-500/8 to-cyan-500/10'
-      }`} />
+      <div
+        className={`absolute -inset-6 rounded-[44px] transition-all duration-700 pointer-events-none filter blur-2xl opacity-60 ${
+          isListening
+            ? 'bg-gradient-to-tr from-rose-500/25 via-purple-500/20 to-indigo-500/25 scale-105'
+            : 'bg-gradient-to-tr from-indigo-500/10 via-purple-500/8 to-cyan-500/10'
+        }`}
+      />
 
       {/* Main Luxury Glass Voice Capsule */}
       <div className="relative w-full max-w-xs sm:max-w-sm rounded-[34px] glass-panel p-8 sm:p-9 flex flex-col items-center text-center space-y-7 transition-all duration-500">
-        
         {/* Animated Sonic Equalizer / Microphone Emblem */}
         {isListening ? (
           <div className="relative flex flex-col items-center justify-center">
@@ -147,7 +161,7 @@ export default function LiveVoiceZone({
                 )}"
               </p>
             </div>
-            
+
             {transcript && !isListening && (
               <button
                 onClick={onToggleAudio}

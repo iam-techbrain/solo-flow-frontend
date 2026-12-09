@@ -1,6 +1,8 @@
-import React from 'react';
+interface SoloFlowLogoProps {
+  className?: string;
+}
 
-export default function SoloFlowLogo({ className = '' }) {
+export default function SoloFlowLogo({ className = '' }: SoloFlowLogoProps) {
   return (
     <div className={`flex items-center ${className}`}>
       <img
